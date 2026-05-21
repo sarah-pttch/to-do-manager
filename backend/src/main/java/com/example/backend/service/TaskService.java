@@ -27,18 +27,19 @@ public class TaskService {
 
     // creates new task
     public TaskDto createTask(TaskDto taskDto) {
-        taskDto.setStatus("open");
-        taskDto.setCreationDate(LocalDate.now());
-        Task createdTask = taskRepository.save(TaskMapper.toEntity(taskDto));
+        Task task = TaskMapper.toEntity(taskDto);
+        task.setStatus("open");
+        task.setCreationDate(LocalDate.now());
+        Task createdTask = taskRepository.save(task);
         return TaskMapper.toDto(createdTask);
     }
 
     // creates longterm task without deadline
     public TaskDto createLongtermTask(TaskDto taskDto) {
-        taskDto.setStatus("open");
-        taskDto.setCreationDate(LocalDate.now());
-        taskDto.setDeadline(null);
-        Task createdTask = taskRepository.save(TaskMapper.toEntity(taskDto));
+        Task task = TaskMapper.toEntity(taskDto);
+        task.setStatus("open");
+        task.setCreationDate(LocalDate.now());
+        Task createdTask = taskRepository.save(task);
         return TaskMapper.toDto(createdTask);
     }
 
@@ -73,15 +74,16 @@ public class TaskService {
 
     // updates an existing task
     public TaskDto updateTask(Integer id, TaskDto taskDto) {
-        if(taskDto.getStatus().equals("done")) {
-            taskDto.setCompletionDate(LocalDate.now());
+        System.out.println("Task to update: " + taskDto);
+        Task task = TaskMapper.toEntity(taskDto);
+        if(task.getStatus().equals("done")) {
+            task.setCompletionDate(LocalDate.now());
         }
-        Task inputTask = TaskMapper.toEntity(taskDto);
         Optional<Task> tempTask = taskRepository.findById(id);
         if (tempTask.isPresent()) {
-            inputTask.setId(id);
+            task.setId(id);
         }
-        return TaskMapper.toDto(taskRepository.save(inputTask));
+        return TaskMapper.toDto(taskRepository.save(task));
     }
 
     // deletes a task
@@ -111,7 +113,10 @@ public class TaskService {
                 daysSurpassed += task.getDeadline().until(task.getCompletionDate(), ChronoUnit.DAYS);
             }
         }
-        Double averageDaysSurpassed = (double) daysSurpassed / (numberCompletedDeadlineTasks - numberInTime);
+        Double averageDaysSurpassed = 0.0;
+        if (numberCompletedDeadlineTasks != 0) {
+            averageDaysSurpassed = (double) daysSurpassed / (numberCompletedDeadlineTasks - numberInTime);
+        }
         return new Statistics(numberDeadlineTasks, numberCompletedDeadlineTasks, totalDays, numberInTime, averageDaysSurpassed);
     }
 }

@@ -13,6 +13,32 @@ public class TaskDto {
     private LocalDate deadline;
     private String notes;
 
+    public TaskDto() { }
+
+    public TaskDto(String title, String category, String notes) {
+        this.title = title;
+        this.category = category;
+        this.notes = notes;
+    }
+
+    public TaskDto(String title, String category, LocalDate deadline, String notes) {
+        this.title = title;
+        this.category = category;
+        this.deadline = deadline;
+        this.notes = notes;
+    }
+
+    public TaskDto(String status, LocalDate creationDate, String title, String category, LocalDate deadline, String notes) {
+        this.status = status;
+        this.creationDate = creationDate;
+        this.title = title;
+        this.category = category;
+        this.deadline = deadline;
+        this.notes = notes;
+    }
+
+
+
     public Integer getId() {
         return id;
     }
@@ -88,5 +114,19 @@ public class TaskDto {
     @Override
     public int hashCode() {
         return Objects.hash(id, status, creationDate, completionDate, title, category, deadline, notes);
+    }
+
+    @Override
+    public String toString() {
+        return "TaskDto{" +
+                "id=" + id +
+                ", status='" + status + '\'' +
+                ", creationDate=" + creationDate +
+                ", completionDate=" + completionDate +
+                ", title='" + title + '\'' +
+                ", category='" + category + '\'' +
+                ", deadline=" + deadline +
+                ", notes='" + notes + '\'' +
+                '}';
     }
 }

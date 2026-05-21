@@ -31,7 +31,7 @@ export default function Overview() {
             <Slider data={tasks} setSelectedTask={setSelectedTask} openDetails={setDetailsVisible} />
             <div className='container'>
                 <List data={tasks} setSelectedTask={setSelectedTask} openDetails={setDetailsVisible} />
-                <TaskDetails taskId={selectedTask} visible={detailsVisible} setVisible={setDetailsVisible} />
+                <TaskDetails taskId={selectedTask} visible={detailsVisible} setVisible={setDetailsVisible} setSelectedTask={setSelectedTask} />
             </div>
             {reminders.map(reminder => (
                     <Reminder reminder={reminder} />

@@ -15,7 +15,7 @@ import { useEffect, useState } from "react"
 import { useTaskStore } from "../stores/taskStore"
 import { subtaskService } from "../services/subtaskApi"
 
-export default function TaskDetails({ taskId, visible, setVisible }) {
+export default function TaskDetails({ taskId, visible, setVisible, setSelectedTask }) {
 
     const [task, setTask] = useState([])
     const [previewSubtasks, setPreviewSubtasks] = useState([])
@@ -110,6 +110,8 @@ export default function TaskDetails({ taskId, visible, setVisible }) {
     }
 
     const handleDelete = async () => {
+        setSelectedTask(-1)
+        setVisible(false)
         try {
             await deleteTask(task.id)
         } catch (error) {
@@ -136,22 +138,22 @@ export default function TaskDetails({ taskId, visible, setVisible }) {
             <div className='detailsContent'>
                 <p className='taskTitle'>{task.title}</p>
                 <div className='detail'>
-                    <div style={{fontWeight: 'bold'}}>Category:</div>
+                    <div style={{ fontWeight: 'bold' }}>Category:</div>
                     <div>{task.category}</div>
                 </div>
                 <div className='detail'>
-                    <div style={{fontWeight: 'bold'}}>Deadline:</div>
+                    <div style={{ fontWeight: 'bold' }}>Deadline:</div>
                     <div>{task.deadline}</div>
                 </div>
                 {task.notes !== '' &&
                     <div className='detail'>
-                        <div style={{fontWeight: 'bold'}}>Notes:</div>
-                        <div>{task.notes}</div>
+                        <div style={{ fontWeight: 'bold' }}>Notes:</div>
+                        <div style={{ whiteSpace: 'pre-wrap'}}>{task.notes}</div>
                     </div>
                 }
                 <div>
                     <div className='detail centered'>
-                        <div style={{fontWeight: 'bold'}}>Subtasks:</div>
+                        <div style={{ fontWeight: 'bold' }}>Subtasks:</div>
                         <button
                             className='plusButton'
                             title='Add subtask'
@@ -170,7 +172,7 @@ export default function TaskDetails({ taskId, visible, setVisible }) {
                         title='Edit task'
                         onClick={edit}
                     >
-                        <IconContext value={{size: '1.5em'}}>
+                        <IconContext value={{ size: '1.5em' }}>
                             <IoCreateOutline/>
                         </IconContext>
                     </button>
@@ -179,7 +181,7 @@ export default function TaskDetails({ taskId, visible, setVisible }) {
                         title='Set reminder'
                         onClick={setReminder}
                     >
-                        <IconContext value={{size: '1.5em'}}>
+                        <IconContext value={{ size: '1.5em' }}>
                             <IoAlarmOutline/>
                         </IconContext>
                     </button>
@@ -188,7 +190,7 @@ export default function TaskDetails({ taskId, visible, setVisible }) {
                         title='Mark task as done'
                         onClick={handleCheckOff}
                     >
-                        <IconContext value={{size: '1.5em'}}>
+                        <IconContext value={{ size: '1.5em' }}>
                             <IoCheckmarkCircleOutline/>
                         </IconContext>
                     </button>
@@ -197,7 +199,7 @@ export default function TaskDetails({ taskId, visible, setVisible }) {
                         title='Delete task'
                         onClick={handleDelete}
                     >
-                        <IconContext value={{size: '1.5em'}}>
+                        <IconContext value={{ size: '1.5em' }}>
                             <IoTrashOutline/>
                         </IconContext>
                     </button>
@@ -206,7 +208,7 @@ export default function TaskDetails({ taskId, visible, setVisible }) {
                         title='Close task details'
                         onClick={close}
                     >
-                        <IconContext value={{size: '1.5em'}}>
+                        <IconContext value={{ size: '1.5em' }}>
                             <IoCloseCircleOutline/>
                         </IconContext>
                     </button>
