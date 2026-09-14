@@ -1,11 +1,11 @@
 import "../styles/Overview.css"
 import Slider from '../components/Slider'
 import List from '../components/List'
-import { useEffect, useState } from "react"
-import { useTaskStore } from "../stores/taskStore"
-import { reminderService } from "../services/reminderApi"
-import Reminder from "../components/Reminder.jsx"
-import TaskDetails from "../components/TaskDetails.jsx";
+import { useEffect, useState } from 'react'
+import { useTaskStore } from '../stores/taskStore'
+import { reminderService } from '../services/reminderApi'
+import Reminder from '../components/Reminder'
+import TaskDetails from '../components/TaskDetails'
 
 export default function Overview() {
 

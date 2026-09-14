@@ -1,6 +1,6 @@
 import '../styles/List.css'
-import { useEffect, useState } from "react";
-import { taskService } from "../services/taskApi.jsx";
+import { useEffect, useState } from 'react'
+import { taskService } from '../services/taskApi'
 
 export default function Archive() {
 

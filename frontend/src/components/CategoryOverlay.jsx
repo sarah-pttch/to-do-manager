@@ -1,13 +1,15 @@
-import { useState } from "react"
-import { categoryService } from "../services/categoryApi.jsx"
-import Overlay from "./Overlay.jsx"
-import { useCategoryStore } from "../stores/categoryStore.jsx"
+import { useState } from 'react'
+import { categoryService } from '../services/categoryApi'
+import Overlay from './Overlay'
+import { useCategoryStore } from '../stores/categoryStore'
+import { useSnackbar } from '../util/snackbar/SnackbarContext'
 
 
 export default function CategoryOverlay() {
     const addCategory = useCategoryStore((state) => state.addCategory)
     const [isOverlayOpen, setIsOverlayOpen] = useState(false);
-    const [name, setName] = useState('');
+    const [name, setName] = useState('')
+    const { showSuccess, showError } = useSnackbar()
 
     const handleSubmit = async () => {
         try {
@@ -15,9 +17,9 @@ export default function CategoryOverlay() {
             addCategory(category.data)
             setName('')
             setIsOverlayOpen(!isOverlayOpen)
-            alert("Category created successfully")
+            showSuccess("Category created successfully")
         } catch (error) {
-            alert("Error creating category: " + error)
+            showError("Error creating category: " + error)
         }
     }
 

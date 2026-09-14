@@ -1,9 +1,9 @@
 import '../styles/Navigation.css'
-import { useLocation, useNavigate } from "react-router-dom"
-import { useEffect, useState } from "react"
-import CreateOverlay from "./CreateOverlay"
-import { useCategoryStore } from "../stores/categoryStore"
-import {useTaskStore} from "../stores/taskStore.jsx";
+import { useLocation, useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import CreateOverlay from './CreateOverlay'
+import { useCategoryStore } from '../stores/categoryStore'
+import { useTaskStore } from '../stores/taskStore'
 
 export default function Navigation() {
 

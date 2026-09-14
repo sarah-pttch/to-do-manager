@@ -1,10 +1,10 @@
 import '../styles/List.css'
-import { useEffect, useState } from "react"
-import { taskService } from "../services/taskApi"
-import { IconContext } from "react-icons"
-import { IoCheckmarkCircleOutline, IoCreateOutline, IoTrashOutline } from "react-icons/io5"
-import EditOverlay from "../components/EditOverlay"
-import {useCategoryStore} from "../stores/categoryStore.jsx";
+import { useEffect, useState } from 'react'
+import { taskService } from '../services/taskApi'
+import { IconContext } from 'react-icons'
+import { IoCheckmarkCircleOutline, IoCreateOutline, IoTrashOutline } from 'react-icons/io5'
+import EditOverlay from '../components/EditOverlay'
+import { useCategoryStore } from '../stores/categoryStore'
 
 export default function Longterm() {
 

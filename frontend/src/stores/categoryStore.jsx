@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { categoryService } from "../services/categoryApi.jsx"
+import { categoryService } from '../services/categoryApi'
 
 export const useCategoryStore = create((set) => ({
     categories: [],

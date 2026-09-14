@@ -1,6 +1,6 @@
-import "../styles/List.css"
-import {useEffect, useState} from "react"
-import { useCategoryStore } from "../stores/categoryStore.jsx"
+import '../styles/List.css'
+import { useEffect, useState } from 'react'
+import { useCategoryStore } from '../stores/categoryStore'
 
 export default function List({ data, setSelectedTask, openDetails }) {
 

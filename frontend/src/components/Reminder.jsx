@@ -1,7 +1,7 @@
 import '../styles/Overlay.css'
 import ReactDOM from 'react-dom'
-import {useState} from "react";
-import { reminderService } from "../services/reminderApi"
+import { useState } from 'react'
+import { reminderService } from '../services/reminderApi'
 
 export default function Reminder({ reminder }) {
 

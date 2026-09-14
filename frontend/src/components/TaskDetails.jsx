@@ -1,19 +1,20 @@
-import "../styles/TaskDetails.css"
-import { IconContext } from "react-icons"
+import '../styles/TaskDetails.css'
+import { IconContext } from 'react-icons'
 import {
     IoAddCircleOutline,
     IoAlarmOutline,
-    IoCheckmarkCircleOutline, IoCheckmarkSharp,
+    IoCheckmarkCircleOutline,
+    IoCheckmarkSharp,
     IoCloseCircleOutline,
     IoCreateOutline,
     IoTrashOutline
-} from "react-icons/io5"
-import EditOverlay from "./EditOverlay"
-import SubtaskOverlay from "./SubtaskOverlay"
-import ReminderOverlay from "./ReminderOverlay"
-import { useEffect, useState } from "react"
-import { useTaskStore } from "../stores/taskStore"
-import { subtaskService } from "../services/subtaskApi"
+} from 'react-icons/io5'
+import EditOverlay from './EditOverlay'
+import SubtaskOverlay from './SubtaskOverlay'
+import ReminderOverlay from './ReminderOverlay'
+import { useEffect, useState } from 'react'
+import { useTaskStore } from '../stores/taskStore'
+import { subtaskService } from '../services/subtaskApi'
 
 export default function TaskDetails({ taskId, visible, setVisible, setSelectedTask }) {
 

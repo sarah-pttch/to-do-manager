@@ -1,19 +1,21 @@
-import { useState } from "react"
-import Overlay from "./Overlay"
-import { reminderService } from "../services/reminderApi"
+import { useState } from 'react'
+import Overlay from './Overlay'
+import { reminderService } from '../services/reminderApi'
+import { useSnackbar } from '../util/snackbar/SnackbarContext'
 
 
 export default function ReminderOverlay({ item, isOverlayOpen, setIsOverlayOpen }) {
-    const [reminderDate, setReminderDate] = useState('');
+    const [reminderDate, setReminderDate] = useState('')
+    const { showSuccess, showError } = useSnackbar()
 
     const handleSubmit = async () => {
         try {
             await reminderService.create({reminderDate, taskId: item.id, taskTitle: item.title, taskDeadline: item.deadline})
             setReminderDate('')
             setIsOverlayOpen(!isOverlayOpen)
-            alert("Reminder set up successfully")
+            showSuccess("Reminder set up successfully")
         } catch (error) {
-            alert("Error setting up reminder: " + error)
+            showError("Error setting up reminder: " + error)
         }
     }
 

@@ -1,8 +1,9 @@
-import { useTaskStore } from '../stores/taskStore.jsx'
+import { useTaskStore } from '../stores/taskStore'
 import { useState } from 'react'
-import Overlay from './Overlay.jsx'
-import { taskService } from '../services/taskApi.jsx'
-import { useCategoryStore } from "../stores/categoryStore.jsx"
+import Overlay from './Overlay'
+import { taskService } from '../services/taskApi'
+import { useCategoryStore } from '../stores/categoryStore'
+import { useSnackbar } from '../util/snackbar/SnackbarContext'
 
 export default function CreateOverlay({ isOverlayOpen, setIsOverlayOpen }) {
     const [title, setTitle] = useState('')
@@ -12,8 +13,17 @@ export default function CreateOverlay({ isOverlayOpen, setIsOverlayOpen }) {
     const [deadlineDisabled, setDeadlineDisabled] = useState(false)
     const addTask = useTaskStore((state) => state.addTask)
     const categories = useCategoryStore((state) => state.categories)
+    const { showSuccess, showError } = useSnackbar()
 
     const handleSubmit = async () => {
+        if (!title.trim()) {
+            showError("A title is required")
+            return
+        }
+        if (!deadline && !deadlineDisabled) {
+            showError("Select a deadline or check the 'No deadline' checkbox")
+            return
+        }
         try {
             if (deadlineDisabled) {
                 await taskService.createLongterm({title, category, notes})
@@ -27,9 +37,9 @@ export default function CreateOverlay({ isOverlayOpen, setIsOverlayOpen }) {
             setNotes('')
             setDeadlineDisabled(false)
             setIsOverlayOpen(!isOverlayOpen)
-            alert("Task created successfully")
+            showSuccess("Task created successfully")
         } catch(error) {
-            alert("Error creating task: " + error)
+            showError("Error creating task: " + error)
         }
     }
 
@@ -76,7 +86,11 @@ export default function CreateOverlay({ isOverlayOpen, setIsOverlayOpen }) {
                         type='date'
                         disabled={deadlineDisabled}
                         value={deadline}
-                        onChange={(e) => setDeadline(e.target.value)}
+                        min={new Date().toISOString().split('T')[0]}
+                        onChange={(e) => {
+                            e.target.value
+                            setDeadline(e.target.value)
+                        }}
                     />
                     <label>
                         <input

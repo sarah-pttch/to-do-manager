@@ -1,8 +1,8 @@
 import '../styles/Statistics.css'
-import { useEffect, useState } from "react"
-import { taskService } from "../services/taskApi.jsx"
-import PieChart from "../components/PieChart.jsx"
-import { useTaskStore } from "../stores/taskStore.jsx"
+import { useEffect, useState } from 'react'
+import { taskService } from '../services/taskApi'
+import PieChart from '../components/PieChart'
+import { useTaskStore } from '../stores/taskStore'
 
 export default function Statistics() {
 

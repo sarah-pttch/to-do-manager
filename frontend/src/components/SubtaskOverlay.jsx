@@ -1,10 +1,12 @@
-import { useState } from "react"
-import { subtaskService } from "../services/subtaskApi.jsx"
-import Overlay from "./Overlay.jsx"
+import { useState } from 'react'
+import { subtaskService } from '../services/subtaskApi'
+import Overlay from './Overlay'
+import { useSnackbar } from '../util/snackbar/SnackbarContext'
 
 
 export default function SubtaskOverlay({ taskId, isOverlayOpen, setIsOverlayOpen, setSubtasks }) {
-    const [description, setDescription] = useState('');
+    const [description, setDescription] = useState('')
+    const { showSuccess, showError } = useSnackbar()
 
     const handleSubmit = async () => {
         try {
@@ -12,9 +14,9 @@ export default function SubtaskOverlay({ taskId, isOverlayOpen, setIsOverlayOpen
             setDescription('')
             setIsOverlayOpen(!isOverlayOpen)
             setSubtasks(prevSubtasks => [...prevSubtasks, newSubtask.data])
-            alert("Subtask added successfully")
+            showSuccess("Subtask added successfully")
         } catch (error) {
-            alert("Error creating subtask: " + error)
+            showError("Error creating subtask: " + error)
         }
     }
 

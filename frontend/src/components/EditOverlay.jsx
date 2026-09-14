@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import Overlay from './Overlay.jsx'
-import { useTaskStore } from "../stores/taskStore.jsx"
-import { useCategoryStore } from "../stores/categoryStore.jsx"
+import Overlay from './Overlay'
+import { useTaskStore } from '../stores/taskStore'
+import { useCategoryStore } from '../stores/categoryStore'
+import { useSnackbar } from '../util/snackbar/SnackbarContext'
 
 export default function EditOverlay({ item, isOverlayOpen, setIsOverlayOpen }) {
     const [title, setTitle] = useState('')
@@ -11,6 +12,7 @@ export default function EditOverlay({ item, isOverlayOpen, setIsOverlayOpen }) {
     const [deadlineDisabled, setDeadlineDisabled] = useState(false)
     const updateTask = useTaskStore((state) => state.updateTask)
     const categories = useCategoryStore((state) => state.categories)
+    const { showSuccess, showError } = useSnackbar()
 
     useEffect(() => {
         setTitle(item.title);
@@ -44,9 +46,9 @@ export default function EditOverlay({ item, isOverlayOpen, setIsOverlayOpen }) {
             setNotes('')
             setDeadlineDisabled(false)
             setIsOverlayOpen(!isOverlayOpen)
-            alert("Task updated successfully")
+            showSuccess("Task updated successfully")
         } catch(error) {
-            alert("Error updating task: " + error)
+            showError("Error updating task: " + error)
         }
     }
 

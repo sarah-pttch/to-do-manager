@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { taskService } from "../services/taskApi.jsx"
+import { taskService } from '../services/taskApi'
 
 export const useTaskStore = create((set) => ({
     tasks: [],
