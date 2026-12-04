@@ -21,11 +21,6 @@ public class TaskController {
         return new ResponseEntity<>(taskService.createTask(taskDto), HttpStatus.CREATED);
     }
 
-    @PostMapping("/longterm")
-    public ResponseEntity<TaskDto> createLongtermTask(@RequestBody TaskDto taskDto) {
-        return new ResponseEntity<>(taskService.createLongtermTask(taskDto), HttpStatus.CREATED);
-    }
-
     @GetMapping
     public ResponseEntity<Iterable<TaskDto>> getAllTasks() {
         return new ResponseEntity<>(taskService.getAllTasks(), HttpStatus.OK);

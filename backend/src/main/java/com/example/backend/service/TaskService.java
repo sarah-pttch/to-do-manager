@@ -34,15 +34,6 @@ public class TaskService {
         return TaskMapper.toDto(createdTask);
     }
 
-    // creates longterm task without deadline
-    public TaskDto createLongtermTask(TaskDto taskDto) {
-        Task task = TaskMapper.toEntity(taskDto);
-        task.setStatus("open");
-        task.setCreationDate(LocalDate.now());
-        Task createdTask = taskRepository.save(task);
-        return TaskMapper.toDto(createdTask);
-    }
-
     // retrieves all tasks
     public Iterable<TaskDto> getAllTasks() {
         Iterable<Task> allTasks = taskRepository.findAll();

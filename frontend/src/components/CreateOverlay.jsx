@@ -26,7 +26,7 @@ export default function CreateOverlay({ isOverlayOpen, setIsOverlayOpen }) {
         }
         try {
             if (deadlineDisabled) {
-                await taskService.createLongterm({title, category, notes})
+                await taskService.create({title, category, notes})
             } else {
                 const task = await taskService.create({title, category, deadline, notes})
                 addTask(task.data)
