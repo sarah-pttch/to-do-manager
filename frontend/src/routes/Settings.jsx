@@ -2,6 +2,8 @@ import '../styles/Settings.css'
 import CategoryOverlay from '../components/CategoryOverlay'
 import { useCategoryStore } from '../stores/categoryStore'
 import { useSnackbar } from '../util/snackbar/SnackbarContext'
+import { IconContext } from 'react-icons'
+import { IoTrashOutline } from 'react-icons/io5'
 
 export default function Settings() {
 
@@ -23,7 +25,11 @@ export default function Settings() {
         return (
             <div className='categoryItem'>
                 <p className='categoryName'>{category.name}</p>
-                <button className='remove' onClick={removeCategory}>X</button>
+                <button className='remove' onClick={removeCategory}>
+                    <IconContext value={{ size: '1.5em' }}>
+                        <IoTrashOutline/>
+                    </IconContext>
+                </button>
             </div>
         )
     }
