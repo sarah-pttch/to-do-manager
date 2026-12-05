@@ -38,6 +38,10 @@
     display: flex;
     flex-direction: column;
     gap: 3px;
+
+    &.adapt {
+        max-height: calc(100vh - 120px);
+    }
 }
 
 .selectContainer {

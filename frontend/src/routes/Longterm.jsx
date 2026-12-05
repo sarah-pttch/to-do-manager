@@ -101,7 +101,7 @@ export default function Longterm() {
                 </select>
             </div>
             <div className='listContent'>
-                <div className='listItemsContainer'>
+                <div className='listItemsContainer adapt'>
                     <div className='legend'>
                         <div className='legendComponent'>Task</div>
                         <div className='legendComponent'>Category</div>

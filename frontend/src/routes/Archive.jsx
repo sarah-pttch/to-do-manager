@@ -27,7 +27,7 @@ export default function Archive() {
         <div className='listContainer space'>
             <p className='listTitle'>List of completed tasks</p>
             <div className='listContent'>
-                <div className='listItemsContainer'>
+                <div className='listItemsContainer adapt'>
                     <div className='legend'>
                         <div className='legendComponent'>Task</div>
                         <div className='legendComponent'>Category</div>
