@@ -1,5 +1,6 @@
 package com.example.backend.entity;
 
+import com.example.backend.utils.Status;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -10,7 +11,8 @@ public class Task {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    private String status;
+    @Enumerated(EnumType.STRING)
+    private Status status;
     private LocalDate creationDate;
     private LocalDate completionDate;
     private String title;
@@ -21,7 +23,7 @@ public class Task {
     public Task() {}
 
     public Task(String title, String category, LocalDate deadline, String notes) {
-        this.status = "open";
+        this.status = Status.OPEN;
         this.creationDate = LocalDate.now();
         this.completionDate = null;
         this.title = title;
@@ -38,11 +40,11 @@ public class Task {
         this.id = id;
     }
 
-    public String getStatus() {
+    public Status getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(Status status) {
         this.status = status;
     }
 

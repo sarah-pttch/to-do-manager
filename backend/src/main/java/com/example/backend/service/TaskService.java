@@ -3,15 +3,16 @@ package com.example.backend.service;
 import com.example.backend.dto.Statistics;
 import com.example.backend.dto.TaskDto;
 import com.example.backend.dto.TaskMapper;
+import com.example.backend.dto.UpdateTaskDto;
 import com.example.backend.entity.Task;
 import com.example.backend.repository.TaskRepository;
+import com.example.backend.utils.Status;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Collection;
-import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
@@ -28,7 +29,7 @@ public class TaskService {
     // creates new task
     public TaskDto createTask(TaskDto taskDto) {
         Task task = TaskMapper.toEntity(taskDto);
-        task.setStatus("open");
+        task.setStatus(Status.OPEN);
         task.setCreationDate(LocalDate.now());
         Task createdTask = taskRepository.save(task);
         return TaskMapper.toDto(createdTask);
@@ -43,7 +44,7 @@ public class TaskService {
 
     // retrieves all open tasks with deadline
     public Iterable<TaskDto> getAllOpenTasks() {
-        Iterable<Task> allOpenTasks = taskRepository.findAllByStatus("open");
+        Iterable<Task> allOpenTasks = taskRepository.findAllByStatus(Status.OPEN);
         return StreamSupport.stream(allOpenTasks.spliterator(), false)
                 .filter((task) -> task.getDeadline() != null)
                 .map(TaskMapper::toDto).collect(Collectors.toList());
@@ -51,30 +52,29 @@ public class TaskService {
 
     // retrieves all completed tasks
     public Iterable<TaskDto> getAllCompletedTasks() {
-        Iterable<Task> allCompletedTasks = taskRepository.findAllByStatus("done");
+        Iterable<Task> allCompletedTasks = taskRepository.findAllByStatus(Status.DONE);
         return StreamSupport.stream(allCompletedTasks.spliterator(), false)
                 .map(TaskMapper::toDto).collect(Collectors.toList());
     }
 
     // retrieves all longterm tasks (without deadline)
     public Iterable<TaskDto> getAllLongtermTasks() {
-        Iterable<Task> allLongtermTasks = taskRepository.findAllByStatusAndDeadline("open", null);
+        Iterable<Task> allLongtermTasks = taskRepository.findAllByStatusAndDeadline(Status.OPEN, null);
         return StreamSupport.stream(allLongtermTasks.spliterator(), false)
                 .map(TaskMapper::toDto).collect(Collectors.toList());
     }
 
     // updates an existing task
-    public TaskDto updateTask(Integer id, TaskDto taskDto) {
-        System.out.println("Task to update: " + taskDto);
-        Task task = TaskMapper.toEntity(taskDto);
-        if(task.getStatus().equals("done")) {
-            task.setCompletionDate(LocalDate.now());
+    public TaskDto updateTask(Integer id, UpdateTaskDto updateTaskDto) {
+        Task existingTask = taskRepository.findById(id).orElseThrow();
+        if (updateTaskDto.getStatus() == Status.DONE) {
+            existingTask.setStatus(updateTaskDto.getStatus());
+            existingTask.setCompletionDate(LocalDate.now());
         }
-        Optional<Task> tempTask = taskRepository.findById(id);
-        if (tempTask.isPresent()) {
-            task.setId(id);
-        }
-        return TaskMapper.toDto(taskRepository.save(task));
+        existingTask.setCategory(updateTaskDto.getCategory());
+        existingTask.setDeadline(updateTaskDto.getDeadline());
+        existingTask.setNotes(updateTaskDto.getNotes());
+        return TaskMapper.toDto(taskRepository.save(existingTask));
     }
 
     // deletes a task
@@ -87,7 +87,7 @@ public class TaskService {
         Iterable<Task> allDeadlineTasks = StreamSupport.stream(allTasks.spliterator(), false)
                 .filter((task) -> task.getDeadline() != null)
                 .collect(Collectors.toList());
-        Iterable<Task> allCompletedTasks = taskRepository.findAllByStatus("done");
+        Iterable<Task> allCompletedTasks = taskRepository.findAllByStatus(Status.DONE);
         Iterable<Task> allCompletedDeadlineTasks = StreamSupport.stream(allCompletedTasks.spliterator(), false)
                 .filter((task) -> task.getDeadline() != null)
                 .collect(Collectors.toList());

@@ -1,11 +1,13 @@
 package com.example.backend.dto;
 
+import com.example.backend.utils.Status;
+
 import java.time.LocalDate;
 import java.util.Objects;
 
 public class TaskDto {
     private Integer id;
-    private String status;
+    private Status status;
     private LocalDate creationDate;
     private LocalDate completionDate;
     private String title;
@@ -28,7 +30,7 @@ public class TaskDto {
         this.notes = notes;
     }
 
-    public TaskDto(String status, LocalDate creationDate, String title, String category, LocalDate deadline, String notes) {
+    public TaskDto(Status status, LocalDate creationDate, String title, String category, LocalDate deadline, String notes) {
         this.status = status;
         this.creationDate = creationDate;
         this.title = title;
@@ -36,8 +38,6 @@ public class TaskDto {
         this.deadline = deadline;
         this.notes = notes;
     }
-
-
 
     public Integer getId() {
         return id;
@@ -47,11 +47,11 @@ public class TaskDto {
         this.id = id;
     }
 
-    public String getStatus() {
+    public Status getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(Status status) {
         this.status = status;
     }
 

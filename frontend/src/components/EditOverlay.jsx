@@ -34,7 +34,6 @@ export default function EditOverlay({ item, isOverlayOpen, setIsOverlayOpen }) {
         try {
             await updateTask(item.id, {
                 status: "open",
-                creationDate: item.creationDate,
                 title,
                 category,
                 deadline,

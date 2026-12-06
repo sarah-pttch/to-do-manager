@@ -2,6 +2,7 @@ package com.example.backend.controller;
 
 import com.example.backend.dto.Statistics;
 import com.example.backend.dto.TaskDto;
+import com.example.backend.dto.UpdateTaskDto;
 import com.example.backend.service.TaskService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -42,8 +43,8 @@ public class TaskController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TaskDto> updateTask(@PathVariable Integer id, @RequestBody TaskDto taskDto) {
-        return new ResponseEntity<>(taskService.updateTask(id, taskDto), HttpStatus.OK);
+    public ResponseEntity<TaskDto> updateTask(@PathVariable Integer id, @RequestBody UpdateTaskDto updateTaskDto) {
+        return new ResponseEntity<>(taskService.updateTask(id, updateTaskDto), HttpStatus.OK);
     }
 
     @DeleteMapping("/{id}")
