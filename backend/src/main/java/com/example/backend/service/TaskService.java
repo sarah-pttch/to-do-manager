@@ -1,10 +1,9 @@
 package com.example.backend.service;
 
-import com.example.backend.dto.Statistics;
-import com.example.backend.dto.TaskDto;
-import com.example.backend.dto.TaskMapper;
-import com.example.backend.dto.UpdateTaskDto;
+import com.example.backend.dto.*;
+import com.example.backend.entity.Category;
 import com.example.backend.entity.Task;
+import com.example.backend.repository.CategoryRepository;
 import com.example.backend.repository.TaskRepository;
 import com.example.backend.utils.Status;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,17 +19,23 @@ import java.util.stream.StreamSupport;
 public class TaskService {
 
     private final TaskRepository taskRepository;
+    private final CategoryRepository categoryRepository;
 
     @Autowired
-    public TaskService(TaskRepository taskRepository) {
+    public TaskService(TaskRepository taskRepository, CategoryRepository categoryRepository) {
         this.taskRepository = taskRepository;
+        this.categoryRepository = categoryRepository;
     }
 
     // creates new task
-    public TaskDto createTask(TaskDto taskDto) {
-        Task task = TaskMapper.toEntity(taskDto);
-        task.setStatus(Status.OPEN);
+    public TaskDto createTask(CreateTaskDto createTaskDto) {
+        Task task = new Task();
+        Category category = categoryRepository.findById(createTaskDto.categoryId()).orElseThrow();
+        task.setTitle(createTaskDto.title());
+        task.setCategory(category);
         task.setCreationDate(LocalDate.now());
+        task.setNotes(createTaskDto.notes());
+        task.setDeadline(createTaskDto.deadline());
         Task createdTask = taskRepository.save(task);
         return TaskMapper.toDto(createdTask);
     }
@@ -67,13 +72,14 @@ public class TaskService {
     // updates an existing task
     public TaskDto updateTask(Integer id, UpdateTaskDto updateTaskDto) {
         Task existingTask = taskRepository.findById(id).orElseThrow();
-        if (updateTaskDto.getStatus() == Status.DONE) {
-            existingTask.setStatus(updateTaskDto.getStatus());
+        Category category = categoryRepository.findById(updateTaskDto.categoryId()).orElseThrow();
+        if (updateTaskDto.status() == Status.DONE) {
+            existingTask.setStatus(updateTaskDto.status());
             existingTask.setCompletionDate(LocalDate.now());
         }
-        existingTask.setCategory(updateTaskDto.getCategory());
-        existingTask.setDeadline(updateTaskDto.getDeadline());
-        existingTask.setNotes(updateTaskDto.getNotes());
+        existingTask.setCategory(category);
+        existingTask.setDeadline(updateTaskDto.deadline());
+        existingTask.setNotes(updateTaskDto.notes());
         return TaskMapper.toDto(taskRepository.save(existingTask));
     }
 

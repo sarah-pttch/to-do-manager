@@ -1,5 +1,6 @@
 package com.example.backend.controller;
 
+import com.example.backend.dto.CreateTaskDto;
 import com.example.backend.dto.Statistics;
 import com.example.backend.dto.TaskDto;
 import com.example.backend.dto.UpdateTaskDto;
@@ -18,8 +19,8 @@ public class TaskController {
     TaskService taskService;
 
     @PostMapping
-    public ResponseEntity<TaskDto> createTask(@RequestBody TaskDto taskDto) {
-        return new ResponseEntity<>(taskService.createTask(taskDto), HttpStatus.CREATED);
+    public ResponseEntity<TaskDto> createTask(@RequestBody CreateTaskDto createTaskDto) {
+        return new ResponseEntity<>(taskService.createTask(createTaskDto), HttpStatus.CREATED);
     }
 
     @GetMapping

@@ -12,18 +12,21 @@ public class Task {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
     @Enumerated(EnumType.STRING)
-    private Status status;
+    @Column(nullable = false)
+    private Status status = Status.OPEN;
     private LocalDate creationDate;
     private LocalDate completionDate;
+    @Column(nullable = false)
     private String title;
-    private String category;
+    @ManyToOne
+    @JoinTable(name = "category_id")
+    private Category category;
     private LocalDate deadline;
     private String notes;
 
     public Task() {}
 
-    public Task(String title, String category, LocalDate deadline, String notes) {
-        this.status = Status.OPEN;
+    public Task(String title, Category category, LocalDate deadline, String notes) {
         this.creationDate = LocalDate.now();
         this.completionDate = null;
         this.title = title;
@@ -72,11 +75,11 @@ public class Task {
         this.title = title;
     }
 
-    public String getCategory() {
+    public Category getCategory() {
         return category;
     }
 
-    public void setCategory(String category) {
+    public void setCategory(Category category) {
         this.category = category;
     }
 
