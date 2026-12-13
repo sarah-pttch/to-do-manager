@@ -56,7 +56,7 @@ export interface CreateSubtaskDto {
 
 export interface SubtaskDto {
     id: number
-    status: string
+    status: 'open' | 'done'
     description: string
     taskId: number
 }

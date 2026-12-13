@@ -1,5 +1,6 @@
 package com.example.backend.entity;
 
+import com.example.backend.utils.Status;
 import jakarta.persistence.*;
 
 import java.util.Objects;
@@ -9,14 +10,15 @@ public class Subtask {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    private String status;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Status status = Status.OPEN;
     private String description;
     private Integer taskId;
 
     public Subtask() {}
 
     public Subtask(String description, Integer taskId) {
-        this.status = "open";
         this.description = description;
         this.taskId = taskId;
     }
@@ -29,11 +31,11 @@ public class Subtask {
         this.id = id;
     }
 
-    public String getStatus() {
+    public Status getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(Status status) {
         this.status = status;
     }
 

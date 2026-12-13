@@ -1,5 +1,6 @@
 package com.example.backend.service;
 
+import com.example.backend.dto.CreateSubtaskDto;
 import com.example.backend.dto.SubtaskDto;
 import com.example.backend.dto.SubtaskMapper;
 import com.example.backend.entity.Subtask;
@@ -20,9 +21,9 @@ public class SubtaskService {
         this.subtaskRepository = subtaskRepository;
     }
 
-    public SubtaskDto createSubtask(SubtaskDto subtaskDto) {
-        subtaskDto.setStatus("open");
-        Subtask createdSubtask = subtaskRepository.save(SubtaskMapper.toEntity(subtaskDto));
+    public SubtaskDto createSubtask(CreateSubtaskDto createSubtaskDto) {
+        Subtask subtask = new Subtask(createSubtaskDto.description(), createSubtaskDto.taskId());
+        Subtask createdSubtask = subtaskRepository.save(subtask);
         return SubtaskMapper.toDto(createdSubtask);
     }
 

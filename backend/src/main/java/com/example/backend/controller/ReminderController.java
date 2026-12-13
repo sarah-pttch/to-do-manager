@@ -1,5 +1,6 @@
 package com.example.backend.controller;
 
+import com.example.backend.dto.CreateReminderDto;
 import com.example.backend.dto.ReminderDto;
 import com.example.backend.service.ReminderService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,8 +17,8 @@ public class ReminderController {
     ReminderService reminderService;
 
     @PostMapping
-    public ResponseEntity<ReminderDto> createReminder(@RequestBody ReminderDto reminderDto) {
-        return new ResponseEntity<>(reminderService.createReminder(reminderDto), HttpStatus.CREATED);
+    public ResponseEntity<ReminderDto> createReminder(@RequestBody CreateReminderDto createReminderDto) {
+        return new ResponseEntity<>(reminderService.createReminder(createReminderDto), HttpStatus.CREATED);
     }
 
     @GetMapping

@@ -1,5 +1,6 @@
 package com.example.backend.controller;
 
+import com.example.backend.dto.CreateSubtaskDto;
 import com.example.backend.dto.SubtaskDto;
 import com.example.backend.service.SubtaskService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,8 +17,8 @@ public class SubtaskController {
     SubtaskService subtaskService;
 
     @PostMapping
-    public ResponseEntity<SubtaskDto> createSubtask(@RequestBody SubtaskDto subtaskDto) {
-        return new ResponseEntity<>(subtaskService.createSubtask(subtaskDto), HttpStatus.CREATED);
+    public ResponseEntity<SubtaskDto> createSubtask(@RequestBody CreateSubtaskDto createSubtaskDto) {
+        return new ResponseEntity<>(subtaskService.createSubtask(createSubtaskDto), HttpStatus.CREATED);
     }
 
     @GetMapping("/{taskId}")

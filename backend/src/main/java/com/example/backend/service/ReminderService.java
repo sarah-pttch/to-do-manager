@@ -1,5 +1,6 @@
 package com.example.backend.service;
 
+import com.example.backend.dto.CreateReminderDto;
 import com.example.backend.dto.ReminderDto;
 import com.example.backend.dto.ReminderMapper;
 import com.example.backend.entity.Reminder;
@@ -21,9 +22,13 @@ public class ReminderService {
         this.reminderRepository = reminderRepository;
     }
 
-    public ReminderDto createReminder(ReminderDto reminderDto) {
-        Reminder reminder = reminderRepository.save(ReminderMapper.toEntity(reminderDto));
-        return ReminderMapper.toDto(reminder);
+    public ReminderDto createReminder(CreateReminderDto createReminderDto) {
+        Reminder reminder = new Reminder(
+                createReminderDto.reminderDate(), createReminderDto.taskId(),
+                createReminderDto.taskTitle(), createReminderDto.taskDeadline()
+        );
+        Reminder createdReminder = reminderRepository.save(reminder);
+        return ReminderMapper.toDto(createdReminder);
     }
 
     public Iterable<ReminderDto> getReminders() {
