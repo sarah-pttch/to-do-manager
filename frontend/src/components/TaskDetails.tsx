@@ -15,11 +15,19 @@ import ReminderOverlay from './ReminderOverlay'
 import { useEffect, useState } from 'react'
 import { useTaskStore } from '../stores/taskStore'
 import { subtaskService } from '../services/subtaskApi'
+import type { SubtaskDto, TaskDto } from '../util/typings'
 
-export default function TaskDetails({ taskId, visible, setVisible, setSelectedTask }) {
+interface TaskDetailsProps {
+    taskId: number
+    visible: boolean
+    onClose: () => void
+    onDelete: () => void
+}
 
-    const [task, setTask] = useState([])
-    const [previewSubtasks, setPreviewSubtasks] = useState([])
+export default function TaskDetails({ taskId, visible, onClose, onDelete }: TaskDetailsProps) {
+
+    const [task, setTask] = useState<TaskDto | undefined>(undefined)
+    const [previewSubtasks, setPreviewSubtasks] = useState<SubtaskDto[]>([])
     const [isEditOverlayOpen, setIsEditOverlayOpen] = useState(false)
     const [isSubtaskOverlayOpen, setIsSubtaskOverlayOpen] = useState(false)
     const [isReminderOverlayOpen, setIsReminderOverlayOpen] = useState(false)
@@ -32,7 +40,7 @@ export default function TaskDetails({ taskId, visible, setVisible, setSelectedTa
         await setTask(tasks.find((task) => task.id === taskId))
     }
 
-    const retrieveData = async (taskId) => {
+    const retrieveData = async (taskId: number) => {
         setSubtasksLoading(true)
         try {
             const subtasksData = await subtaskService.getAllByTaskId(taskId)
@@ -46,7 +54,7 @@ export default function TaskDetails({ taskId, visible, setVisible, setSelectedTa
 
     const Subtasks = () => {
 
-        const handleSubtaskCheckoff = async (subtaskId) => {
+        const handleSubtaskCheckoff = async (subtaskId: number) => {
             await subtaskService.checkOffSubtask(subtaskId)
             await retrieveData(taskId) //necessary??
         }
@@ -79,7 +87,7 @@ export default function TaskDetails({ taskId, visible, setVisible, setSelectedTa
     }
 
     const close = () => {
-        setVisible(false);
+        onClose()
     }
 
     const edit = () => {
@@ -96,25 +104,18 @@ export default function TaskDetails({ taskId, visible, setVisible, setSelectedTa
 
     const handleCheckOff = async () => {
         try {
-            await checkOffTask(task.id, {
-                status: "done",
-                creationDate: task.creationDate,
-                title: task.title,
-                category: task.category,
-                deadline: task.deadline,
-                notes: task.notes
-            });
+            await checkOffTask(task!.id);
         } catch(error) {
             console.error("Error updating task: ", error)
         }
-        setVisible(false);
+        onClose()
     }
 
     const handleDelete = async () => {
-        setSelectedTask(-1)
-        setVisible(false)
+        onDelete()
+        onClose()
         try {
-            await deleteTask(task.id)
+            await deleteTask(task!.id)
         } catch (error) {
             console.error("Error deleting task: ", error)
         }
@@ -125,31 +126,29 @@ export default function TaskDetails({ taskId, visible, setVisible, setSelectedTa
             updateTask()
             retrieveData(taskId)
         }
-    }, [taskId]);
+    }, [taskId, tasks]);
 
-    useEffect(() => {
-        if (taskId !== -1) {
-            updateTask()
-        }
-    }, [tasks]);
+    if (task === undefined) {
+        return
+    }
 
     return (
         <div className={`detailsContainer ${visible ? 'visible' : 'hidden'}`}>
             <p className='detailsTitle'>Task Details</p>
             <div className='detailsContent'>
-                <p className='taskTitle'>{task.title}</p>
+                <p className='taskTitle'>{task!.title}</p>
                 <div className='detail'>
                     <div style={{ fontWeight: 'bold' }}>Category:</div>
-                    <div>{task.category}</div>
+                    <div>{task!.categoryName}</div>
                 </div>
                 <div className='detail'>
                     <div style={{ fontWeight: 'bold' }}>Deadline:</div>
-                    <div>{task.deadline}</div>
+                    <div>{task!.deadline}</div>
                 </div>
-                {task.notes !== '' &&
+                {task!.notes !== '' &&
                     <div className='detail'>
                         <div style={{ fontWeight: 'bold' }}>Notes:</div>
-                        <div style={{ whiteSpace: 'pre-wrap'}}>{task.notes}</div>
+                        <div style={{ whiteSpace: 'pre-wrap'}}>{task!.notes}</div>
                     </div>
                 }
                 <div>
@@ -165,7 +164,7 @@ export default function TaskDetails({ taskId, visible, setVisible, setSelectedTa
                             </IconContext>
                         </button>
                     </div>
-                    <Subtasks taskId={task.id}/>
+                    <Subtasks />
                 </div>
                 <div className='buttonContainer'>
                     <button
@@ -215,20 +214,20 @@ export default function TaskDetails({ taskId, visible, setVisible, setSelectedTa
                     </button>
                 </div>
                 <EditOverlay
-                    item={task}
+                    task={task!}
                     isOverlayOpen={isEditOverlayOpen}
-                    setIsOverlayOpen={setIsEditOverlayOpen}
+                    onClose={() => setIsEditOverlayOpen(false)}
                 />
                 <SubtaskOverlay
-                    taskId={task.id}
+                    taskId={task!.id}
                     isOverlayOpen={isSubtaskOverlayOpen}
-                    setIsOverlayOpen={setIsSubtaskOverlayOpen}
+                    onClose={() => setIsSubtaskOverlayOpen(false)}
                     setSubtasks={setPreviewSubtasks}
                 />
                 <ReminderOverlay
-                    item={task}
+                    task={task!}
                     isOverlayOpen={isReminderOverlayOpen}
-                    setIsOverlayOpen={setIsReminderOverlayOpen}
+                    onClose={() => setIsReminderOverlayOpen(false)}
                 />
             </div>
         </div>

@@ -3,12 +3,13 @@ import { useEffect, useState } from 'react'
 import { taskService } from '../services/taskApi'
 import PieChart from '../components/PieChart'
 import { useTaskStore } from '../stores/taskStore'
+import type { Statistics, TaskDto } from '../util/typings'
 
 export default function Statistics() {
 
     const tasks = useTaskStore((state) => state.tasks)
-    const [completedTasks, setCompletedTasks] = useState([])
-    const [statistics, setStatistics] = useState([])
+    const [completedTasks, setCompletedTasks] = useState<TaskDto[]>([])
+    const [statistics, setStatistics] = useState<Statistics | undefined>(undefined)
     const retrieveData = async () => {
         const retrievedStatistics = await taskService.getStatistics()
         setStatistics(retrievedStatistics.data)
@@ -19,6 +20,10 @@ export default function Statistics() {
     useEffect( () => {
         retrieveData()
     }, []);
+
+    if (statistics === undefined) {
+        return
+    }
 
     return (
         <div className='container'>

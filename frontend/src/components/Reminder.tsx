@@ -2,8 +2,13 @@ import '../styles/Overlay.css'
 import ReactDOM from 'react-dom'
 import { useState } from 'react'
 import { reminderService } from '../services/reminderApi'
+import type {ReminderDto} from '../util/typings'
 
-export default function Reminder({ reminder }) {
+interface ReminderProps {
+    reminder: ReminderDto
+}
+
+export default function Reminder({ reminder }: ReminderProps) {
 
     const [isOpen, setIsOpen] = useState(true)
 

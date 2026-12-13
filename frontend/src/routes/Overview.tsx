@@ -1,4 +1,4 @@
-import "../styles/Overview.css"
+import '../styles/Overview.css'
 import Slider from '../components/Slider'
 import List from '../components/List'
 import { useEffect, useState } from 'react'
@@ -6,11 +6,12 @@ import { useTaskStore } from '../stores/taskStore'
 import { reminderService } from '../services/reminderApi'
 import Reminder from '../components/Reminder'
 import TaskDetails from '../components/TaskDetails'
+import type { ReminderDto } from '../util/typings'
 
 export default function Overview() {
 
     const tasks = useTaskStore((state) => state.tasks)
-    const [reminders, setReminders] = useState([])
+    const [reminders, setReminders] = useState<ReminderDto[]>([])
     const retrieveData = async () => {
         try {
             const reminderData = await reminderService.getAll()
@@ -28,10 +29,10 @@ export default function Overview() {
 
     return (
         <div className='overviewContainer'>
-            <Slider data={tasks} setSelectedTask={setSelectedTask} openDetails={setDetailsVisible} />
+            <Slider tasks={tasks} setSelectedTask={setSelectedTask} openDetails={() => setDetailsVisible(true)} />
             <div className='container'>
-                <List data={tasks} setSelectedTask={setSelectedTask} openDetails={setDetailsVisible} />
-                <TaskDetails taskId={selectedTask} visible={detailsVisible} setVisible={setDetailsVisible} setSelectedTask={setSelectedTask} />
+                <List data={tasks} setSelectedTask={setSelectedTask} openDetails={() => setDetailsVisible(true)} />
+                <TaskDetails taskId={selectedTask} visible={detailsVisible} onClose={() => setDetailsVisible(false)} onDelete={() => setSelectedTask(-1)} />
             </div>
             {reminders.map(reminder => (
                     <Reminder reminder={reminder} />

@@ -48,6 +48,12 @@ public class TaskController {
         return new ResponseEntity<>(taskService.updateTask(id, updateTaskDto), HttpStatus.OK);
     }
 
+    @PostMapping("/{id}/done")
+    public ResponseEntity<Void> checkOffTask(@PathVariable Integer id) {
+        taskService.checkOffTask(id);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTask(@PathVariable Integer id) {
         taskService.deleteTask(id);

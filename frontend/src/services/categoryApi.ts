@@ -1,4 +1,5 @@
 import axios from 'axios'
+import type {CategoryDto, CreateCategoryDto} from '../util/typings'
 
 const API_BASE_URL = 'http://localhost:8080/categories'
 const api = axios.create({
@@ -10,9 +11,9 @@ const api = axios.create({
 })
 
 export const categoryService = {
-    create: (data) => api.post('', data),
-    getAll: () => api.get(''),
-    delete: (id) => api.delete(`/${id}`)
+    create: (category: CreateCategoryDto) => api.post<CategoryDto>('', category),
+    getAll: () => api.get<CategoryDto[]>(''),
+    delete: (categoryId: number) => api.delete(`/${categoryId}`)
 }
 
 export default api;

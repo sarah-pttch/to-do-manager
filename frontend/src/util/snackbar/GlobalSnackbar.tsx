@@ -1,6 +1,12 @@
 import { Alert, Snackbar } from '@mui/material'
+import type { SnackbarState } from '../typings'
 
-export default function GlobalSnackbar({ snackbar, onClose }) {
+interface GlobalSnackBarProps {
+    snackbar: SnackbarState
+    onClose: () => void
+}
+
+export default function GlobalSnackbar({ snackbar, onClose }: GlobalSnackBarProps) {
     return (
         <Snackbar
             open={snackbar.open}

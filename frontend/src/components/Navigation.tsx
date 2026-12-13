@@ -77,7 +77,10 @@ export default function Navigation() {
             >
                 Create task
             </button>
-            <CreateOverlay isOverlayOpen={isOverlayOpen} setIsOverlayOpen={setIsOverlayOpen}/>
+            <CreateOverlay
+                isOverlayOpen={isOverlayOpen}
+                onClose={() => setIsOverlayOpen(false)}
+            />
         </div>
     )
 }

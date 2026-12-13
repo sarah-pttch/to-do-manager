@@ -1,7 +1,19 @@
 import '../styles/Overlay.css'
 import ReactDOM from 'react-dom'
+import type { ReactNode } from 'react'
 
-export default function Overlay({ isOpen, overlayTitle, buttonTitle, onClose, onSave, children }) {
+interface OverlayProps {
+    isOpen: boolean
+    overlayTitle: string
+    buttonTitle: string
+    onClose: () => void
+    onSave: () => void
+    children: ReactNode
+}
+
+export default function Overlay({
+    isOpen, overlayTitle, buttonTitle, onClose, onSave, children
+}: OverlayProps) {
 
     return ReactDOM.createPortal(
         <>

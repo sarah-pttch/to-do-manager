@@ -83,6 +83,13 @@ public class TaskService {
         return TaskMapper.toDto(taskRepository.save(existingTask));
     }
 
+    // marks a task as done
+    public void checkOffTask(Integer id) {
+        Task existingTask = taskRepository.findById(id).orElseThrow();
+        existingTask.setStatus(Status.DONE);
+        taskRepository.save(existingTask);
+    }
+
     // deletes a task
     public void deleteTask(Integer id) {
         taskRepository.deleteById(id);

@@ -1,10 +1,11 @@
 import '../styles/List.css'
 import { useEffect, useState } from 'react'
 import { taskService } from '../services/taskApi'
+import type { TaskDto } from '../util/typings'
 
 export default function Archive() {
 
-    const [tasks, setTasks] = useState([]);
+    const [tasks, setTasks] = useState<TaskDto[]>([]);
     const [expanded, setExpanded] = useState(-1);
     const retrieveData = async () => {
         const taskData = await taskService.getArchive();
@@ -15,7 +16,7 @@ export default function Archive() {
         retrieveData();
     }, []);
 
-    const handleClick = (index) => {
+    const handleClick = (index: number) => {
         if (expanded !== index) {
             setExpanded(index)
         } else {
@@ -41,7 +42,7 @@ export default function Archive() {
                                 onClick={() => handleClick(index)}
                             >
                                 <div className={`listItemComponent ${expanded === index ? 'expanded' : ''}`}>{item.title}</div>
-                                <div className={`listItemComponent ${expanded === index ? 'expanded' : ''}`}>{item.category}</div>
+                                <div className={`listItemComponent ${expanded === index ? 'expanded' : ''}`}>{item.categoryName}</div>
                                 <div className={`listItemComponent ${expanded === index ? 'expanded' : ''}`}>{item.completionDate}</div>
                                 <div className={`listItemComponent ${expanded === index ? 'expanded' : ''}`}>{item.notes}</div>
                             </li>

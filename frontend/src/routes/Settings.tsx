@@ -4,6 +4,11 @@ import { useCategoryStore } from '../stores/categoryStore'
 import { useSnackbar } from '../util/snackbar/SnackbarContext'
 import { IconContext } from 'react-icons'
 import { IoTrashOutline } from 'react-icons/io5'
+import type {CategoryDto} from "../util/typings.ts";
+
+interface CategoryItemProps {
+    category: CategoryDto
+}
 
 export default function Settings() {
 
@@ -11,7 +16,7 @@ export default function Settings() {
     const deleteCategory = useCategoryStore((state) => state.deleteCategory)
     const { showSuccess, showError } = useSnackbar()
 
-    const CategoryItem = ({ category }) => {
+    const CategoryItem = ({ category }: CategoryItemProps) => {
 
         const removeCategory = async () => {
             try {

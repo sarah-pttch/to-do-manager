@@ -1,19 +1,20 @@
 import '../styles/List.css'
-import { useEffect, useState } from 'react'
+import { type ChangeEvent, useEffect, useState } from 'react'
 import { taskService } from '../services/taskApi'
 import { IconContext } from 'react-icons'
 import { IoCheckmarkCircleOutline, IoCreateOutline, IoTrashOutline } from 'react-icons/io5'
 import EditOverlay from '../components/EditOverlay'
 import { useCategoryStore } from '../stores/categoryStore'
+import type { TaskDto } from '../util/typings'
 
 export default function Longterm() {
 
-    const [tasks, setTasks] = useState([]);
+    const [tasks, setTasks] = useState<TaskDto[]>([]);
     const [expanded, setExpanded] = useState(-1);
     const [hover, setHover] = useState(-1);
     const [isEditOverlayOpen, setIsEditOverlayOpen] = useState(false);
-    const [editTask, setEditTask] = useState([]);
-    const [listedData, setListedData] = useState([])
+    const [editTask, setEditTask] = useState<TaskDto | undefined>(undefined);
+    const [listedData, setListedData] = useState<TaskDto[]>([])
     const [filterActive, setFilterActive] = useState(false)
     const [categoryFilter, setCategoryFilter] = useState('')
     const [isProcessing, setIsProcessing] = useState(false)
@@ -22,7 +23,7 @@ export default function Longterm() {
         const taskData = await taskService.getLongterm();
         setTasks(taskData.data);
         if (filterActive) {
-            setListedData(taskData.data.filter((task) => task.category === categoryFilter))
+            setListedData(taskData.data.filter((task) => task.categoryName === categoryFilter))
         } else {
             setListedData(taskData.data)
         }
@@ -32,7 +33,7 @@ export default function Longterm() {
         retrieveData();
     }, []);
 
-    const handleClick = (index) => {
+    const handleClick = (index: number) => {
         if (expanded !== index) {
             setExpanded(index)
         } else {
@@ -40,28 +41,21 @@ export default function Longterm() {
         }
     }
 
-    const edit = (index) => {
+    const edit = (index: number) => {
         setEditTask(tasks[index]);
         setIsEditOverlayOpen(!isEditOverlayOpen);
     }
 
-    const handleCheckOff = async (index) => {
+    const handleCheckOff = async (index: number) => {
         try {
-            await taskService.update(tasks[index].id, {
-                status: "done",
-                creationDate: tasks[index].creationDate,
-                title: tasks[index].title,
-                category: tasks[index].category,
-                deadline: null,
-                notes: tasks[index].notes
-            });
+            await taskService.checkOff(tasks[index].id);
             retrieveData()
         } catch(error) {
             console.error("Error updating task: ", error)
         }
     }
 
-    const handleDelete = async (index) => {
+    const handleDelete = async (index: number) => {
         try {
             await taskService.delete(tasks[index].id);
             retrieveData()
@@ -70,7 +64,7 @@ export default function Longterm() {
         }
     }
 
-    const filter = (e) => {
+    const filter = (e: ChangeEvent<HTMLSelectElement>) => {
         setIsProcessing(true)
         if (e.target.value === 'Select category filter...') {
             setCategoryFilter('')
@@ -78,7 +72,7 @@ export default function Longterm() {
             setFilterActive(false)
         } else {
             setCategoryFilter(e.target.value)
-            setListedData(tasks.filter((task) => task.category === e.target.value))
+            setListedData(tasks.filter((task) => task.categoryName === e.target.value))
             setFilterActive(true)
         }
         setIsProcessing(false)
@@ -120,7 +114,7 @@ export default function Longterm() {
                                     onMouseLeave={() => setHover(-1)}
                                 >
                                     <div className={`listItemComponent ${expanded === index ? 'expanded' : ''}`}>{item.title}</div>
-                                    <div className={`listItemComponent ${expanded === index ? 'expanded' : ''}`}>{item.category}</div>
+                                    <div className={`listItemComponent ${expanded === index ? 'expanded' : ''}`}>{item.categoryName}</div>
                                     <div className={`listItemComponent ${expanded === index ? 'expanded' : ''}`}>{item.creationDate}</div>
                                     <div className={`listItemComponent ${expanded === index ? 'expanded' : ''}`}>{item.notes}</div>
                                     <div className={`hoverButtonContainer ${hover === index ? 'visible' : 'hidden'}`}>
@@ -161,9 +155,9 @@ export default function Longterm() {
                 </div>
             </div>
             <EditOverlay
-                item={editTask}
+                task={editTask!}
                 isOverlayOpen={isEditOverlayOpen}
-                setIsOverlayOpen={setIsEditOverlayOpen}
+                onClose={() => setIsEditOverlayOpen(false)}
             />
         </div>
     )

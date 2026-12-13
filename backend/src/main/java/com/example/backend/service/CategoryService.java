@@ -2,6 +2,7 @@ package com.example.backend.service;
 
 import com.example.backend.dto.CategoryDto;
 import com.example.backend.dto.CategoryMapper;
+import com.example.backend.dto.CreateCategoryDto;
 import com.example.backend.entity.Category;
 import com.example.backend.repository.CategoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,8 +21,8 @@ public class CategoryService {
         this.categoryRepository = categoryRepository;
     }
 
-    public CategoryDto createCategory(CategoryDto categoryDto) {
-        Category createdCategory = categoryRepository.save(CategoryMapper.toEntity(categoryDto));
+    public CategoryDto createCategory(CreateCategoryDto createCategoryDto) {
+        Category createdCategory = categoryRepository.save(new Category(createCategoryDto.name()));
         return CategoryMapper.toDto(createdCategory);
     }
 

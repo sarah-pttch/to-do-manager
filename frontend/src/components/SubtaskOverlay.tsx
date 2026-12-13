@@ -1,10 +1,17 @@
-import { useState } from 'react'
+import { type Dispatch, type SetStateAction, useState } from 'react'
 import { subtaskService } from '../services/subtaskApi'
 import Overlay from './Overlay'
 import { useSnackbar } from '../util/snackbar/SnackbarContext'
+import type { SubtaskDto } from '../util/typings'
 
+interface SubtaskOverlayProps {
+    taskId: number
+    isOverlayOpen: boolean
+    onClose: () => void
+    setSubtasks: Dispatch<SetStateAction<SubtaskDto[]>>
+}
 
-export default function SubtaskOverlay({ taskId, isOverlayOpen, setIsOverlayOpen, setSubtasks }) {
+export default function SubtaskOverlay({ taskId, isOverlayOpen, onClose, setSubtasks }: SubtaskOverlayProps) {
     const [description, setDescription] = useState('')
     const { showSuccess, showError } = useSnackbar()
 
@@ -12,7 +19,7 @@ export default function SubtaskOverlay({ taskId, isOverlayOpen, setIsOverlayOpen
         try {
             const newSubtask = await subtaskService.create({description, taskId})
             setDescription('')
-            setIsOverlayOpen(!isOverlayOpen)
+            onClose()
             setSubtasks(prevSubtasks => [...prevSubtasks, newSubtask.data])
             showSuccess("Subtask added successfully")
         } catch (error) {
@@ -21,7 +28,7 @@ export default function SubtaskOverlay({ taskId, isOverlayOpen, setIsOverlayOpen
     }
 
     const handleCancel = () => {
-        setIsOverlayOpen(!isOverlayOpen)
+        onClose()
         setDescription('')
     }
 

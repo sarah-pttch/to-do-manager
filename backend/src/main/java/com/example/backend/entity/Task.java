@@ -19,7 +19,7 @@ public class Task {
     @Column(nullable = false)
     private String title;
     @ManyToOne
-    @JoinTable(name = "category_id")
+    @JoinColumn(name = "category_id")
     private Category category;
     private LocalDate deadline;
     private String notes;

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { categoryService } from '../services/categoryApi'
-import Overlay from './Overlay'
+import Overlay from './Overlay.tsx'
 import { useCategoryStore } from '../stores/categoryStore'
 import { useSnackbar } from '../util/snackbar/SnackbarContext'
 

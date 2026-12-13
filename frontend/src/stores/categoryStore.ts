@@ -1,7 +1,15 @@
 import { create } from 'zustand'
-import { categoryService } from '../services/categoryApi'
+import { categoryService } from '../services/categoryApi.ts'
+import type { CategoryDto } from '../util/typings'
 
-export const useCategoryStore = create((set) => ({
+interface CategoryStore {
+    categories: CategoryDto[]
+    fetchCategories: () => Promise<void>
+    addCategory: (category: CategoryDto) => void
+    deleteCategory: (categoryId: number) => Promise<void>
+}
+
+export const useCategoryStore = create<CategoryStore>((set) => ({
     categories: [],
     fetchCategories: async () => {
         const data = await categoryService.getAll()

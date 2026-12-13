@@ -1,40 +1,54 @@
 import '../styles/List.css'
-import { useEffect, useState } from 'react'
+import {
+    type ChangeEvent, type Dispatch, type SetStateAction,
+    useEffect, useState
+} from 'react'
 import { useCategoryStore } from '../stores/categoryStore'
+import type { TaskDto } from '../util/typings'
 
-export default function List({ data, setSelectedTask, openDetails }) {
+interface ListProps {
+    data: TaskDto[]
+    setSelectedTask: Dispatch<SetStateAction<number>>
+    openDetails: () => void
+}
 
-    const [listedData, setListedData] = useState([])
+interface ListItemProps {
+    dataItem: TaskDto
+}
+
+export default function List({ data, setSelectedTask, openDetails }: ListProps) {
+
+    const [listedData, setListedData] = useState<TaskDto[]>([])
     const [filterActive, setFilterActive] = useState(false)
     const [categoryFilter, setCategoryFilter] = useState('')
     const [sorting, setSorting] = useState('')
     const [isProcessing, setIsProcessing] = useState(false)
     const categories = useCategoryStore((state) => state.categories)
 
-    const ListItem = ({ dataItem }) => {
+    const ListItem = ({ dataItem }: ListItemProps) => {
 
-        const handleClick = (dataItem) => {
+        const handleClick = (dataItem: TaskDto) => {
             setSelectedTask(dataItem.id)
-            openDetails(true)
+            openDetails()
         }
 
-        const daysUntilDeadline = (deadline) => {
+        const daysUntilDeadline = (deadline: string) => {
             const today = new Date()
             const taskDate = new Date(deadline)
-            return Math.round((taskDate - today) / 86400000) + 1
+            return Math.round((taskDate.getTime() - today.getTime()) / 86400000) + 1
         }
 
         return (
             <li className='listItem' onClick={() => handleClick(dataItem)}>
                 <div className='listItemComponent'>{dataItem.title}</div>
                 <div className='listItemComponent itemDeadline'>
-                    {dataItem.deadline} ({daysUntilDeadline(dataItem.deadline)} days left)
+                    {dataItem.deadline} ({daysUntilDeadline(dataItem.deadline!)} days left)
                 </div>
             </li>
         )
     }
 
-    const filter = (e) => {
+    const filter = (e: ChangeEvent<HTMLSelectElement>) => {
         setIsProcessing(true)
         setSorting('')
         if (e.target.value === 'Select category filter...') {
@@ -43,22 +57,22 @@ export default function List({ data, setSelectedTask, openDetails }) {
             setFilterActive(false)
         } else {
             setCategoryFilter(e.target.value)
-            setListedData(data.filter((item) => item.category === e.target.value))
+            setListedData(data.filter((item) => item.categoryName === e.target.value))
             setFilterActive(true)
         }
         setIsProcessing(false)
     }
 
-    const sort = (e) => {
+    const sort = (e: ChangeEvent<HTMLSelectElement>) => {
         setIsProcessing(true)
         if (e.target.value === 'Sort by...') {
             setSorting('')
         } else {
             setSorting(e.target.value)
             if (e.target.value === 'Deadline') {
-                setListedData(listedData.sort((a, b) => new Date(a.deadline) - new Date(b.deadline)))
+                setListedData(listedData.sort((a, b) => Date.parse(a.deadline!) - Date.parse(b.deadline!)))
             } else {
-                setListedData(listedData.sort((a, b) => new Date(a.creationDate) - new Date(b.creationDate)))
+                setListedData(listedData.sort((a, b) => Date.parse(a.creationDate) - Date.parse(b.creationDate)))
             }
         }
         setIsProcessing(false)
@@ -68,7 +82,7 @@ export default function List({ data, setSelectedTask, openDetails }) {
         setListedData(data)
         setSorting('')
         if (filterActive) {
-            setListedData(data.filter((item) => item.category === categoryFilter))
+            setListedData(data.filter((item) => item.categoryName === categoryFilter))
         }
     }, [data]);
 
@@ -100,7 +114,7 @@ export default function List({ data, setSelectedTask, openDetails }) {
                 >
                     <option>Select category filter...</option>
                     {categories.map((item) => (
-                        <option key={item.id} value={item.name}>{item.name}</option>
+                        <option key={item.id} value={item.id}>{item.name}</option>
                     ))}
                 </select>
             </div>

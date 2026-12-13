@@ -1,23 +1,36 @@
 import '../styles/Slider.css'
-import { useEffect, useState } from 'react'
+import { type Dispatch, type SetStateAction, useEffect, useState } from 'react'
 import { IoArrowBackCircle, IoArrowForwardCircle } from 'react-icons/io5'
 import { IconContext } from 'react-icons'
-import { useWindowWidth } from '../hooks/useWindowWidth'
+import { useWindowWidth } from '../hooks/useWindowWidth.ts'
+import type { TaskDto } from '../util/typings'
 
-export default function Slider({ data, setSelectedTask, openDetails }) {
+interface SliderProps {
+    tasks: TaskDto[]
+    setSelectedTask: Dispatch<SetStateAction<number>>
+    openDetails: () => void
+}
+
+interface SlideProps {
+    index: number
+    task: TaskDto
+    days: number
+}
+
+export default function Slider({ tasks, setSelectedTask, openDetails }: SliderProps) {
 
     const width = useWindowWidth()
     const [slideNumber, setSlideNumber] = useState(3)
     const [currentSlide, setCurrentSlide] = useState([0, 1, 2])
-    const [filteredData, setFilteredData] = useState([])
+    const [filteredData, setFilteredData] = useState<TaskDto[]>([])
 
-    const daysUntilDeadline = (deadline) => {
+    const daysUntilDeadline = (deadline: string) => {
         const today = new Date();
         const taskDate = new Date(deadline);
-        return Math.round((taskDate - today) / 86400000) + 1;
+        return Math.round((taskDate.getTime() - today.getTime()) / 86400000) + 1;
     }
 
-    const deadlineSoon = (deadline) => {
+    const deadlineSoon = (deadline: string) => {
         const difference = daysUntilDeadline(deadline);
         return difference < 7;
     }
@@ -31,8 +44,8 @@ export default function Slider({ data, setSelectedTask, openDetails }) {
     }
 
     useEffect(() => {
-        setFilteredData(data.filter(item => item && deadlineSoon(item.deadline)))
-    }, [data]);
+        setFilteredData(tasks.filter(item => item && deadlineSoon(item.deadline!)))
+    }, [tasks]);
 
     useEffect(() => {
         if (width < 660) {
@@ -47,16 +60,16 @@ export default function Slider({ data, setSelectedTask, openDetails }) {
         }
     }, [width]);
 
-    const Slide = ({ index, dataItem, days }) => {
+    const Slide = ({ index, task, days }: SlideProps) => {
 
-        const handleClick = (dataItem) => {
-            setSelectedTask(dataItem.id)
-            openDetails(true)
+        const handleClick = (task: TaskDto) => {
+            setSelectedTask(task.id)
+            openDetails()
         }
 
         return (
-            <div className={`slideContainer ${currentSlide.includes(index) ? 'visible' : 'hidden'}`} onClick={() => handleClick(dataItem)}>
-                <p className='slideTitle'>{dataItem.title}</p>
+            <div className={`slideContainer ${currentSlide.includes(index) ? 'visible' : 'hidden'}`} onClick={() => handleClick(task)}>
+                <p className='slideTitle'>{task.title}</p>
                 { days === 1
                     ? <p>Deadline in {days} day</p>
                     : <p className={days < 0 ? 'red' : undefined}>Deadline in {days} days</p>
@@ -75,14 +88,14 @@ export default function Slider({ data, setSelectedTask, openDetails }) {
                     </button>
                 </IconContext>
                 <div className='sliderContent'>
-                    {data.filter(item => item && deadlineSoon(item.deadline))
-                        .sort((a, b) => new Date(a.deadline) - new Date(b.deadline))
-                        .map((item, index) => (
+                    {tasks.filter(task => task && deadlineSoon(task.deadline!))
+                        .sort((a, b) => Date.parse(a.deadline!) - Date.parse(b.deadline!))
+                        .map((task, index) => (
                             <Slide
                                 key={index}
                                 index={index}
-                                dataItem={item}
-                                days={daysUntilDeadline(item.deadline)}
+                                task={task}
+                                days={daysUntilDeadline(task.deadline!)}
                             />
                     ))}
                 </div>

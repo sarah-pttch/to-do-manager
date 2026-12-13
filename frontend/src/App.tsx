@@ -1,11 +1,11 @@
 // import './App.css'
 import Navigation from './components/Navigation'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import Overview from './routes/Overview'
-import Settings from './routes/Settings'
-import Archive from './routes/Archive'
-import Longterm from './routes/Longterm'
-import Statistics from './routes/Statistics'
+import Overview from './routes/Overview.tsx'
+import Settings from './routes/Settings.tsx'
+import Archive from './routes/Archive.tsx'
+import Longterm from './routes/Longterm.tsx'
+import Statistics from './routes/Statistics.tsx'
 import { SnackbarProvider } from './util/snackbar/SnackbarContext'
 
 function App() {

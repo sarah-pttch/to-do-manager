@@ -1,7 +1,17 @@
 import { create } from 'zustand'
-import { taskService } from '../services/taskApi'
+import { taskService } from '../services/taskApi.ts'
+import type { TaskDto, UpdateTaskDto} from '../util/typings'
 
-export const useTaskStore = create((set) => ({
+interface TaskStore {
+    tasks: TaskDto[]
+    fetchTasks: () => Promise<void>
+    addTask: (task: TaskDto) => void
+    updateTask: (taskId: number, taskData: UpdateTaskDto) => Promise<void>
+    checkOffTask: (taskId: number) => Promise<void>
+    deleteTask: (taskId: number) => Promise<void>
+}
+
+export const useTaskStore = create<TaskStore>((set) => ({
     tasks: [],
     fetchTasks: async () => {
         const data = await taskService.getOpen()
@@ -22,8 +32,8 @@ export const useTaskStore = create((set) => ({
             }))
         }
     },
-    checkOffTask: async (taskId, taskData) => {
-        await taskService.update(taskId, taskData)
+    checkOffTask: async (taskId) => {
+        await taskService.checkOff(taskId)
         set((state) => ({
             tasks: state.tasks.filter((task) => task.id !== taskId)
         }))

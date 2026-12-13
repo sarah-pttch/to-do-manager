@@ -1,62 +1,82 @@
-import { useTaskStore } from '../stores/taskStore'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Overlay from './Overlay'
-import { taskService } from '../services/taskApi'
+import { useTaskStore } from '../stores/taskStore'
 import { useCategoryStore } from '../stores/categoryStore'
 import { useSnackbar } from '../util/snackbar/SnackbarContext'
+import type { TaskDto } from '../util/typings'
 
-export default function CreateOverlay({ isOverlayOpen, setIsOverlayOpen }) {
+interface EditOverlayProps {
+    task: TaskDto
+    isOverlayOpen: boolean
+    onClose: () => void
+}
+
+export default function EditOverlay({ task, isOverlayOpen, onClose }: EditOverlayProps) {
     const [title, setTitle] = useState('')
-    const [category, setCategory] = useState('')
+    const [categoryId, setCategoryId] = useState<number>(-1)
     const [deadline, setDeadline] = useState('')
     const [notes, setNotes] = useState('')
     const [deadlineDisabled, setDeadlineDisabled] = useState(false)
-    const addTask = useTaskStore((state) => state.addTask)
+    const updateTask = useTaskStore((state) => state.updateTask)
     const categories = useCategoryStore((state) => state.categories)
     const { showSuccess, showError } = useSnackbar()
 
-    const handleSubmit = async () => {
-        if (!title.trim()) {
-            showError("A title is required")
-            return
-        }
-        if (!deadline && !deadlineDisabled) {
-            showError("Select a deadline or check the 'No deadline' checkbox")
-            return
-        }
-        try {
-            if (deadlineDisabled) {
-                await taskService.create({title, category, notes})
+    useEffect(() => {
+        if (task !== undefined) {
+            setTitle(task.title);
+            setCategoryId(task.categoryId);
+            if (task.deadline !== null) {
+                setDeadline(task.deadline);
             } else {
-                const task = await taskService.create({title, category, deadline, notes})
-                addTask(task.data)
+                setDeadlineDisabled(true);
             }
+            setNotes(task.notes);
+        }
+    }, [task]);
+
+    const handleDisableDeadline = () => {
+        setDeadlineDisabled(!deadlineDisabled)
+        setDeadline('')
+    }
+
+    const handleSubmit = async () => {
+        try {
+            await updateTask(task.id, {
+                status: 'open',
+                title,
+                categoryId,
+                deadline,
+                notes
+            })
             setTitle('')
-            setCategory('')
+            setCategoryId(-1)
             setDeadline('')
             setNotes('')
             setDeadlineDisabled(false)
-            setIsOverlayOpen(!isOverlayOpen)
-            showSuccess("Task created successfully")
+            onClose()
+            showSuccess("Task updated successfully")
         } catch(error) {
-            showError("Error creating task: " + error)
+            showError("Error updating task: " + error)
         }
     }
 
     const handleCancel = () => {
-        setIsOverlayOpen(!isOverlayOpen)
-        setTitle('')
-        setCategory('')
-        setDeadline('')
-        setNotes('')
-        setDeadlineDisabled(false)
+        onClose()
+        setTitle(task.title);
+        setCategoryId(task.categoryId);
+        if (task.deadline !== null) {
+            setDeadline(task.deadline);
+        } else {
+            setDeadlineDisabled(true);
+        }
+        setNotes(task.notes);
     }
 
     return (
         <>
             <Overlay
                 isOpen={isOverlayOpen}
-                overlayTitle={'Create a new task'}
+                overlayTitle={'Edit task'}
                 buttonTitle={'Save'}
                 onClose={handleCancel}
                 onSave={handleSubmit}
@@ -66,17 +86,21 @@ export default function CreateOverlay({ isOverlayOpen, setIsOverlayOpen }) {
                     id='title'
                     type='text'
                     value={title}
+                    required
                     onChange={(e) => setTitle(e.target.value)}
                 />
                 <label>Category: </label>
                 <select
                     id='category'
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value)}
+                    value={categoryId === -1 ? '' : categoryId}
+                    required
+                    onChange={(e) =>
+                        setCategoryId(e.target.value === '' ? -1 : Number(e.target.value))
+                    }
                 >
                     <option></option>
                     {categories.map((item) => (
-                        <option key={item.id} value={item.name}>{item.name}</option>
+                        <option key={item.id} value={item.id}>{item.name}</option>
                     ))}
                 </select>
                 <label>Deadline: </label>
@@ -86,17 +110,14 @@ export default function CreateOverlay({ isOverlayOpen, setIsOverlayOpen }) {
                         type='date'
                         disabled={deadlineDisabled}
                         value={deadline}
-                        min={new Date().toISOString().split('T')[0]}
-                        onChange={(e) => {
-                            e.target.value
-                            setDeadline(e.target.value)
-                        }}
+                        onChange={(e) => setDeadline(e.target.value)}
                     />
                     <label>
                         <input
                             type='checkbox'
                             className='deadlineCheckbox'
-                            onChange={() => setDeadlineDisabled(!deadlineDisabled)}
+                            checked={deadlineDisabled}
+                            onChange={handleDisableDeadline}
                         />
                         No deadline
                     </label>
@@ -104,8 +125,8 @@ export default function CreateOverlay({ isOverlayOpen, setIsOverlayOpen }) {
                 <label>Notes:</label>
                 <textarea
                     id='notes'
-                    rows="5"
-                    cols="50"
+                    rows={5}
+                    cols={50}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                 />
